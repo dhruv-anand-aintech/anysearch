@@ -59,6 +59,7 @@ still resolves so the selection syntax is uniform.
 | Octen | `octen`, `octen_ai` | `OCTEN_API_KEY` | `octen` |
 | Exa | `exa` | `EXA_API_KEY` | `exa-py` |
 | Parallel | `parallel` | `PARALLEL_API_KEY` | `parallel-web` |
+| Seltz | `seltz`, `seltz_ai` | `SELTZ_API_KEY` | `seltz` |
 | Tavily | `tavily` | `TAVILY_API_KEY` | `tavily-python` |
 | Brave | `brave` | `BRAVE_API_KEY` | — |
 | Keiro | `keiro` | `KEIRO_API_KEY` | — |

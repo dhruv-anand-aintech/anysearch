@@ -401,3 +401,116 @@ def test_xai_web_search_returns_answer_and_citations():
         "https://example.com/grok",
         "https://example.com/second",
     ]
+
+
+@respx.mock
+def test_seltz_search_maps_tier_scope_filters_and_normalizes_documents():
+    route = respx.post("https://api.seltz.ai/v1/search").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "request_id": "seltz-req-1",
+                "documents": [
+                    {
+                        "url": "https://example.com/seltz",
+                        "published_date": "2026-11-20T00:00:00Z",
+                        "content": "Full page text",
+                        "snippets": [{"text": "First passage"}, {"text": "Second passage"}],
+                        "properties": {"title": "Seltz result"},
+                    }
+                ],
+            },
+        )
+    )
+    client = AnySearch(provider="seltz", api_key="seltz-test", env={})
+    response = client.search(
+        "ai news",
+        max_results=5,
+        mode="fast",
+        search_type="news",
+        include_domains=["example.com"],
+        exclude_domains=["spam.example"],
+        start_published_date="2026-11-01",
+        end_published_date="2026-11-26",
+        include_content=True,
+        highlights=True,
+    )
+    payload = json.loads(route.calls.last.request.content)
+    assert route.calls.last.request.headers["x-api-key"] == "seltz-test"
+    assert payload == {
+        "query": "ai news",
+        "max_results": 5,
+        "fields": {"content": True, "snippets": True},
+        "include_domains": ["example.com"],
+        "exclude_domains": ["spam.example"],
+        "from_date": "2026-11-01",
+        "to_date": "2026-11-26",
+        "tier": "base",
+        "scope": "news",
+    }
+    assert response.provider == "seltz"
+    assert response.request_id == "seltz-req-1"
+    result = response.results[0]
+    assert result.title == "Seltz result"
+    assert result.snippet == "First passage"
+    assert result.text == "Full page text"
+    assert result.highlights == ["First passage", "Second passage"]
+    assert result.published_date == "2026-11-20T00:00:00Z"
+    assert result.source == "example.com"
+
+
+@respx.mock
+def test_seltz_balanced_and_deep_use_pro_and_omit_unrequested_content():
+    captured = []
+    route = respx.post("https://api.seltz.ai/v1/search").mock(
+        side_effect=lambda request: (
+            captured.append(json.loads(request.content))
+            or httpx.Response(200, json={"documents": [], "request_id": "seltz-req-2"})
+        )
+    )
+    client = AnySearch(provider="seltz", api_key="seltz-test", env={})
+    client.search("quiet query", max_results=3)
+    client.search("deep query", max_results=3, mode="deep")
+    assert "tier" not in captured[0]
+    assert captured[1]["tier"] == "pro"
+    assert captured[0]["fields"] == {"content": False, "snippets": True}
+    assert route.call_count == 2
+
+
+@respx.mock
+def test_seltz_answer_uses_answer_endpoint_and_site_operators():
+    route = respx.post("https://api.seltz.ai/v1/answer").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "answer": "A cited Seltz answer.",
+                "request_id": "seltz-answer-1",
+                "citations": [
+                    {"url": "https://example.com/a"},
+                    {"url": "https://example.com/b", "content": "Citation text"},
+                ],
+            },
+        )
+    )
+    client = AnySearch(provider="seltz", api_key="seltz-test", env={})
+    response = client.search(
+        "who leads apple",
+        answer=True,
+        mode="deep",
+        include_domains=["example.com"],
+        exclude_domains=["spam.example"],
+        include_content=True,
+    )
+    payload = json.loads(route.calls.last.request.content)
+    assert payload == {
+        "query": "who leads apple site:example.com -site:spam.example",
+        "include_content": True,
+        "model": "seltz-pro",
+    }
+    assert response.answer == "A cited Seltz answer."
+    assert response.request_id == "seltz-answer-1"
+    assert [r.url for r in response.results] == [
+        "https://example.com/a",
+        "https://example.com/b",
+    ]
+    assert response.results[1].text == "Citation text"

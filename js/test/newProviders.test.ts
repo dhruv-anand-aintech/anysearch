@@ -405,3 +405,99 @@ test("xai web search returns the answer and both citation shapes", async () => {
     ["https://example.com/grok", "https://example.com/second"],
   );
 });
+
+test("seltz maps tier, scope and filters and normalizes documents", async () => {
+  let body: any;
+  mockFetch({
+    "api.seltz.ai/v1/search": (_url, init) => {
+      body = JSON.parse(String(init.body));
+      return {
+        status: 200,
+        body: {
+          request_id: "seltz-req-1",
+          documents: [
+            {
+              url: "https://example.com/seltz",
+              published_date: "2026-11-20T00:00:00Z",
+              content: "Full page text",
+              snippets: [{ text: "First passage" }, { text: "Second passage" }],
+              properties: { title: "Seltz result" },
+            },
+          ],
+        },
+      };
+    },
+  });
+  const client = new AnySearch({ provider: "seltz", apiKey: "seltz-test", env: {} });
+  const response = await client.search("ai news", {
+    maxResults: 5,
+    mode: "fast",
+    searchType: "news",
+    includeDomains: ["example.com"],
+    excludeDomains: ["spam.example"],
+    startPublishedDate: "2026-11-01",
+    endPublishedDate: "2026-11-26",
+    includeContent: true,
+    highlights: true,
+  });
+  assert.deepEqual(body, {
+    query: "ai news",
+    max_results: 5,
+    fields: { content: true, snippets: true },
+    include_domains: ["example.com"],
+    exclude_domains: ["spam.example"],
+    from_date: "2026-11-01",
+    to_date: "2026-11-26",
+    tier: "base",
+    scope: "news",
+  });
+  assert.equal(response.provider, "seltz");
+  assert.equal(response.requestId, "seltz-req-1");
+  const result = response.results[0];
+  assert.equal(result.title, "Seltz result");
+  assert.equal(result.snippet, "First passage");
+  assert.equal(result.text, "Full page text");
+  assert.deepEqual(result.highlights, ["First passage", "Second passage"]);
+  assert.equal(result.publishedDate, "2026-11-20T00:00:00Z");
+  assert.equal(result.source, "example.com");
+});
+
+test("seltz answer uses the answer endpoint and site operators", async () => {
+  let body: any;
+  mockFetch({
+    "api.seltz.ai/v1/answer": (_url, init) => {
+      body = JSON.parse(String(init.body));
+      return {
+        status: 200,
+        body: {
+          answer: "A cited Seltz answer.",
+          request_id: "seltz-answer-1",
+          citations: [
+            { url: "https://example.com/a" },
+            { url: "https://example.com/b", content: "Citation text" },
+          ],
+        },
+      };
+    },
+  });
+  const client = new AnySearch({ provider: "seltz", apiKey: "seltz-test", env: {} });
+  const response = await client.search("who leads apple", {
+    answer: true,
+    mode: "deep",
+    includeDomains: ["example.com"],
+    excludeDomains: ["spam.example"],
+    includeContent: true,
+  });
+  assert.deepEqual(body, {
+    query: "who leads apple site:example.com -site:spam.example",
+    include_content: true,
+    model: "seltz-pro",
+  });
+  assert.equal(response.answer, "A cited Seltz answer.");
+  assert.equal(response.requestId, "seltz-answer-1");
+  assert.deepEqual(
+    response.results.map((item) => item.url),
+    ["https://example.com/a", "https://example.com/b"],
+  );
+  assert.equal(response.results[1].text, "Citation text");
+});

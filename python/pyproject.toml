@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "anysearch contributors" }]
-keywords = ["search", "search-api", "exa", "brave", "tavily", "keiro", "serpapi", "parallel", "keenable", "tinyfish", "deepseek", "brightdata", "dataforseo", "openai", "anthropic", "xai", "mcp", "llm", "rag"]
+keywords = ["search", "search-api", "exa", "brave", "tavily", "keiro", "seltz", "serpapi", "parallel", "keenable", "tinyfish", "deepseek", "brightdata", "dataforseo", "openai", "anthropic", "xai", "mcp", "llm", "rag"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -40,6 +40,7 @@ perplexity = ["perplexityai>=0.4"]
 gemini = ["google-genai>=1.0"]
 linkup = ["linkup-sdk>=0.2"]
 keiro = ["keirolabs>=0.1"]
+seltz = ["seltz>=1.20"]
 firecrawl = ["firecrawl-py>=1.0"]
 serpapi = ["google-search-results>=2.4"]
 duckduckgo = ["ddgs>=6.0"]
@@ -71,6 +72,7 @@ all = [
     "google-genai>=1.0",
     "linkup-sdk>=0.2",
     "keirolabs>=0.1",
+    "seltz>=1.20",
     "firecrawl-py>=1.0",
     "google-search-results>=2.4",
     "ddgs>=6.0",

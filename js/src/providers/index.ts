@@ -23,6 +23,7 @@ import { parallel } from "./parallel.js";
 import { perplexity } from "./perplexity.js";
 import { searchapi } from "./searchapi.js";
 import { searxng } from "./searxng.js";
+import { seltz } from "./seltz.js";
 import { serpapi } from "./serpapi.js";
 import { serper } from "./serper.js";
 import { tavily } from "./tavily.js";
@@ -35,6 +36,7 @@ export const PROVIDER_SPECS: ProviderSpec[] = [
   octen,
   exa,
   parallel,
+  seltz,
   tavily,
   brave,
   keiro,

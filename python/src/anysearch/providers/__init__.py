@@ -26,6 +26,7 @@ from .parallel import ParallelProvider
 from .perplexity import PerplexityProvider
 from .searchapi import SearchApiProvider
 from .searxng import SearxngProvider
+from .seltz import SeltzProvider
 from .serpapi import SerpApiProvider
 from .serper import SerperProvider
 from .tavily import TavilyProvider
@@ -37,6 +38,7 @@ PROVIDER_CLASSES: List[Type[BaseProvider]] = [
     OctenProvider,
     ExaProvider,
     ParallelProvider,
+    SeltzProvider,
     TavilyProvider,
     BraveProvider,
     KeiroProvider,

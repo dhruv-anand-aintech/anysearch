@@ -58,6 +58,11 @@ const SIGNATURES: Record<string, Signature[]> = {
     { pattern: /https?:\/\/api\.firecrawl\.dev/, kind: "rest" },
   ],
   searchapi: [{ pattern: /https?:\/\/(www\.)?searchapi\.io/, kind: "rest" }],
+  seltz: [
+    { pattern: /\bfrom\s+seltz\b|\bimport\s+seltz\b|from\s+['"]seltz['"]|require\(['"]seltz/, kind: "sdk" },
+    { pattern: /\bnew\s+Seltz\b|\bSeltz\s*\(/, kind: "client" },
+    { pattern: /https?:\/\/api\.seltz\.ai/, kind: "rest" },
+  ],
   google_pse: [{ pattern: /https?:\/\/www\.googleapis\.com\/customsearch|customsearch\/v1/, kind: "rest" }],
   searxng: [{ pattern: /\bSEARXNG_BASE_URL\b|\bsearxng\b/i, kind: "config" }],
   duckduckgo: [

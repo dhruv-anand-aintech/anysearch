@@ -20,6 +20,7 @@ Legend: ✅ supported · — not supported (the param is ignored for that provid
 | **tavily** | ✅ | ✅ | — | ✅ | — | ✅ | — | ✅ | ✅ | — | — | ✅ |
 | **brave** | — | ✅ | ✅ | ✅ | ✅ | — | — | — | — | — | ✅ | ✅ |
 | **keiro** | — | — | — | — | — | ✅ | — | — | ✅ | — | — | — |
+| **seltz** | ✅ | — | — | ✅ | — | ✅ | — | ✅ | ✅ | — | ✅ | ✅ |
 | **linkup** | ✅ | — | — | ✅ | — | ✅ | — | ✅ | ✅ | — | — | — |
 | **perplexity** | ✅ | — | ✅ | — | — | — | — | — | ✅ | — | — | — |
 | **gemini** | — | — | — | — | — | — | — | ✅ | — | — | — | — |
@@ -58,6 +59,11 @@ news but not the arbitrary date range.
 
 ¶ DataForSEO uses Live Google Organic and accepts `site:` / `-site:` operators, which are
 billed at a higher rate. Set `DATAFORSEO_LOCATION_CODE` for the market (defaults to the US).
+
+**Seltz**: `answer` switches to `POST /v1/answer`, which takes no domain or date filters.
+Domain filters are sent as `site:` / `-site:` query operators and date filters are
+dropped for answer requests. Documents carry no per-result title, so `title` is only
+filled from structured `properties` when present.
 
 ## SerpApi engines
 
@@ -100,6 +106,7 @@ synthesis/research APIs in one column when they share an API key (**Tavily**, **
 | **gemini** | balanced | `generateContent` + `google_search` tool (grounded synthesis) |
 | brave | balanced, deep | Web/news SERP; Answers `/chat/completions` (`enable_research` → deep) |
 | keiro | fast, balanced, deep | v2 search endpoints; REST adapter posts `apiKey` in the JSON body |
+| seltz | fast, balanced | `/v1/search` `tier`: base (fast), pro (balanced, default); the separate Agent API (`effort`) is not mapped |
 | you | fast, balanced, deep | `POST /v1/search` (SDK); Research `research_effort`: lite, standard, deep, exhaustive |
 | serper, serpapi, searchapi, google_pse, searxng, duckduckgo, jina, firecrawl, kagi | balanced | No fast or synthesis depth preset |
 
@@ -111,14 +118,14 @@ the SDK still maps to Search `advanced` retrieval — matrix `deep` is the Resea
 
 - **`snippet`** — the short description the engine returns. Available almost everywhere.
 - **`text`** — full page content. Request with `include_content` (exa, tavily,
-  parallel, keiro, linkup, perplexity, jina, firecrawl, you).
+  parallel, keiro, seltz, linkup, perplexity, jina, firecrawl, you).
 - **`summary`** — an AI-generated per-result summary. Request with `include_summary`
   (exa).
 - **`highlights`** — query-relevant excerpts. Request with `highlights` (exa, brave,
-  parallel, you).
+  parallel, seltz, you).
 - **`answer`** (top-level on the response) — a synthesized, often cited answer to the
-  whole query. Request with `answer` (gemini, tavily, linkup; opportunistic on serper/serpapi/
-  searchapi/searxng).
+  whole query. Request with `answer` (gemini, tavily, linkup, seltz; opportunistic on
+  serper/serpapi/searchapi/searxng).
 
 ## Configuration reference
 
@@ -130,6 +137,7 @@ the SDK still maps to Search `advanced` retrieval — matrix `deep` is the Resea
 | tavily | `TAVILY_API_KEY` | extra `tavily` → `tavily-python` |
 | brave | `BRAVE_API_KEY` | — |
 | keiro | `KEIRO_API_KEY` | — |
+| seltz | `SELTZ_API_KEY` | extra `seltz` → `seltz` |
 | linkup | `LINKUP_API_KEY` | extra `linkup` → `linkup-sdk` |
 | perplexity | `PERPLEXITY_API_KEY` | extra `perplexity` → `perplexityai` |
 | gemini | `GEMINI_API_KEY` | extra `gemini` → `google-genai`; optional `provider_config.gemini.model` |

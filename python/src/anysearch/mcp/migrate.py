@@ -37,6 +37,8 @@ _SIGNATURE_SOURCES: Dict[str, List[Tuple[str, str]]] = {
     "firecrawl": [(r"\bfrom\s+firecrawl\b|require\(['\"]@mendable/firecrawl", "sdk"),
                   (r"\bFirecrawl(App)?\s*\(", "client"), (r"https?://api\.firecrawl\.dev", "rest")],
     "searchapi": [(r"https?://(www\.)?searchapi\.io", "rest")],
+    "seltz": [(r"\bfrom\s+seltz\b|\bimport\s+seltz\b|require\(['\"]seltz", "sdk"),
+              (r"\bSeltz\s*\(", "client"), (r"https?://api\.seltz\.ai", "rest")],
     "google_pse": [(r"https?://www\.googleapis\.com/customsearch|customsearch/v1", "rest")],
     "searxng": [(r"\bSEARXNG_BASE_URL\b|\bsearxng\b", "config")],
     "duckduckgo": [(r"\bfrom\s+ddgs\b|\bfrom\s+duckduckgo_search\b|require\(['\"]duck", "sdk"),

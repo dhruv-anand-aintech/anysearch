@@ -54,9 +54,10 @@ npm install @tavily/core    # then: await native("tavily")
 
 ## Providers
 
-`octen`, `exa`, `parallel`, `tavily`, `brave`, `keiro`, `linkup`, `perplexity`, `gemini`, `openai`, `anthropic`, `xai`,
-`keenable`, `tinyfish`, `deepseek`, `brightdata`, `dataforseo`, `serper`, `serpapi`,
-`searchapi`, `you`, `jina`, `kagi`, `firecrawl`, `google_pse`, `searxng`, `duckduckgo`
+`octen`, `exa`, `parallel`, `seltz`, `tavily`, `brave`, `keiro`, `linkup`, `perplexity`,
+`gemini`, `openai`, `anthropic`, `xai`, `keenable`, `tinyfish`, `deepseek`, `brightdata`,
+`dataforseo`, `serper`, `serpapi`, `searchapi`, `you`, `jina`, `kagi`, `firecrawl`,
+`google_pse`, `searxng`, `duckduckgo`
 (keyless fallback). Each reads its API key from the environment — see the
 [root README](../README.md) for the full env-var table.
 
