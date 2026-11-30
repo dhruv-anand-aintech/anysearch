@@ -1,6 +1,6 @@
 # anysearch Search API Provider Matrix
 
-Offerings: 33. Native API facts and existing anysearch SDK mappings; comparison-only entries have no adapter.
+Offerings: 34. Native API facts and existing anysearch SDK mappings; comparison-only entries have no adapter.
 
 ## Anthropic Web Search
 - Docs: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
@@ -650,6 +650,31 @@ Offerings: 33. Native API facts and existing anysearch SDK mappings; comparison-
 - anysearch SDK: Python + TypeScript adapters
 - Evidence checked: 2026-10-21
 - Limits / billing caveats: Entry plan $40/month; enhanced speed may differ
+- Capability basis: Existing SDK mappings
+
+## Seltz
+- Docs: https://docs.seltz.ai/api-reference/search
+- Env: SELTZ_API_KEY
+- Domain filters: full
+- Country: none
+- Language: none
+- Date range: full
+- Safe search: none
+- Mode: fast, balanced
+- Pricing / 1K: Search base $3 / 1K, pro $5 / 1K; Answer base $6 / 1K, pro $7 / 1K; Fetch $1 / 1K URLs; Agent $0.25-$2.00 per run
+- Free tier limits: $20 of free requests for new accounts; no card
+- Latency by tier: Historical July 2026: base: >200 ms; pro: 200–500 ms (provider tier ranges)
+- AI Answer: full
+- Full text: full
+- Summary: none
+- Highlights: full
+- News: full
+- Product category: Standalone search API
+- Availability: Available
+- Native API overview: Agent-oriented search over Seltz's own index: POST /v1/search returns documents with URL, snippets, content and structured properties, plus a separate /v1/answer synthesis endpoint and vertical scopes (web, news, wikipedia, people, companies, financial-reports).
+- anysearch SDK: Python + TypeScript adapters
+- Evidence checked: 2026-11-26
+- Limits / billing caveats: No numeric per-second limits published; free tier is standard, paid tiers higher, and search/answer return 429 RATE_LIMITED when exceeded
 - Capability basis: Existing SDK mappings
 
 ## Serper

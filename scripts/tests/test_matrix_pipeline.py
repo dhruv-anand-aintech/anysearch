@@ -28,8 +28,8 @@ class PipelineTests(unittest.TestCase):
         audit = json.loads(
             (ROOT / "docs/tools/search_matrix/research.json").read_text()
         )
-        self.assertEqual(check.validate_research(audit, today=date(2026, 10, 22)), [])
-        self.assertTrue(check.validate_research(audit, today=date(2027, 1, 1)))
+        self.assertEqual(check.validate_research(audit, today=date(2026, 11, 27)), [])
+        self.assertTrue(check.validate_research(audit, today=date(2027, 3, 1)))
         self.assertTrue(check.validate_research(audit, today=date(2026, 1, 1)))
 
     def test_all_new_categorical_cells_have_individual_evidence(self):

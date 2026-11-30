@@ -28,6 +28,10 @@ LINKS: dict[str, dict[str, str]] = {
         "docs": "https://keirolabs.cloud/",
         "website": "https://keirolabs.cloud",
     },
+    "seltz": {
+        "docs": "https://docs.seltz.ai/api-reference/search",
+        "website": "https://seltz.ai",
+    },
     "linkup": {
         "docs": "https://docs.linkup.so/pages/documentation/endpoints/search/overview",
         "website": "https://www.linkup.so",
@@ -112,6 +116,7 @@ EXTRA_SOURCES: dict[str, str] = {
     "parallel": "https://pypi.org/project/parallel-web/",
     "tavily": "https://pypi.org/project/tavily-python/",
     "keiro": "https://pypi.org/project/keirolabs/",
+    "seltz": "https://pypi.org/project/seltz/",
     "linkup": "https://docs.linkup.so/pages/sdk/python/python",
     "perplexity": "https://pypi.org/project/perplexityai/",
     "gemini": "https://pypi.org/project/google-genai/",
@@ -128,6 +133,7 @@ ENV_SOURCES: dict[str, str] = {
     "tavily": "https://docs.tavily.com/documentation/api-reference/endpoint/search",
     "brave": "https://api-dashboard.search.brave.com/app/documentation/web-search/get-started",
     "keiro": "https://keirolabs.cloud/",
+    "seltz": "https://docs.seltz.ai/quickstart",
     "linkup": "https://docs.linkup.so/pages/documentation/endpoints/search/reference",
     "perplexity": "https://docs.perplexity.ai/docs/search/quickstart",
     "gemini": "https://ai.google.dev/gemini-api/docs/api-key",
@@ -203,6 +209,16 @@ MODE_META: dict[str, dict] = {
             "v2 Search `mode`: `light`→fast, `ai`→balanced, `deep`→deep. anysearch uses "
             "`/api/v2/search/flash` for fast mode, `/api/v2/keiro` by default, "
             "and `/api/v2/search/content` for full-text content."
+        ),
+    },
+    "seltz": {
+        "values": ["fast", "balanced"],
+        "source": "https://docs.seltz.ai/pricing",
+        "comment": (
+            "Search `tier`: `base`→fast (first-stage ranking, >200 ms) and `pro`→balanced "
+            "(one extra reranking stage, 200–500 ms, the default). Answer maps the same "
+            "knob to `model` (`seltz-base` / `seltz-pro`). Seltz has no deeper search "
+            "tier; its separate Agent API (`effort` low–max) is not mapped to `mode`."
         ),
     },
     "brave": {
@@ -408,6 +424,11 @@ PRICING_META: dict[str, dict[str, str]] = {
         "source_url": "https://keirolabs.cloud/",
         "comment": "Keiro docs list credit costs per v2 endpoint and headline cost per 1,000 searches.",
     },
+    "seltz": {
+        "value": "search: base $3 / pro $5; answer: $6-$7; fetch: $1 per 1K URLs; agent: $0.25-$2 per run",
+        "source_url": "https://docs.seltz.ai/pricing",
+        "comment": "Per 1,000 searches by tier; Answer bills per response, Fetch per URL and Agent per run.",
+    },
     "linkup": {
         "value": "fast/standard: $5-$6; deep: $50-$55",
         "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
@@ -545,6 +566,11 @@ FREE_TIER_META: dict[str, dict[str, str]] = {
         "value": "500 searches/month; 30 req/min; no card",
         "source_url": "https://keirolabs.cloud/",
         "comment": "Explorer is a hard-capped free plan with no overage and no batch endpoint.",
+    },
+    "seltz": {
+        "value": "$20 of free requests at signup; no card",
+        "source_url": "https://docs.seltz.ai/pricing",
+        "comment": "Docs FAQ; sales campaigns may grant larger promotional credits than the published figure.",
     },
     "linkup": {
         "value": "$20/month (~4,000 standard or 400 deep searches; eligible)",
@@ -756,6 +782,14 @@ P50_LATENCY_META: dict[str, dict] = {
                 "ai-agent-search-benchmarks-keiro-vs-competitors/"
             ),
         },
+    },
+    "seltz": {
+        "value": "base: >200 ms; pro: 200–500 ms (provider tier ranges)",
+        "source_url": "https://docs.seltz.ai/pricing",
+        "comment": (
+            "Seltz publishes tier latency bands, not percentiles, and no independent "
+            "benchmark of its API was found."
+        ),
     },
     "brave": {
         "value": "Web: 0.77s p50 / 1.19s p95; Answers/research: not published",
@@ -1080,6 +1114,15 @@ MATRIX_NOTES: dict[str, str] = {
         "`url_citation` annotations or the top-level `citations` list; generated text is "
         "returned in `answer`."
     ),
+    "seltz": (
+        "Search (`POST /v1/search`) and Answer (`POST /v1/answer`) are in both SDKs. "
+        "`scope` selects the vertical (web, news, wikipedia, people, companies, "
+        "financial-reports) so `search_type=news` maps to `scope=\"news\"`. Documents carry "
+        "URLs, snippets, content and structured properties but no per-result title, so "
+        "`title` stays unset unless `properties` supplies one. Answer requests have no "
+        "domain or date filters, so domain filters become `site:` operators in the query "
+        "and date filters are dropped."
+    ),
 }
 
 # Per-feature comments and doc anchors (slug → feature key → {source, comment}).
@@ -1265,6 +1308,36 @@ FEATURE_META: dict[str, dict[str, dict[str, str]]] = {
         "snippet": {
             "source": "https://keirolabs.cloud/",
             "comment": "`results[]` include title, URL, snippet, score, and optional published date.",
+        },
+    },
+    "seltz": {
+        "domains": {
+            "source": "https://docs.seltz.ai/api-reference/search",
+            "comment": "`include_domains` / `exclude_domains` on POST /v1/search.",
+        },
+        "date": {
+            "source": "https://docs.seltz.ai/api-reference/search",
+            "comment": "`from_date` / `to_date` accept ISO dates, datetimes, or `now-7d` offsets.",
+        },
+        "content": {
+            "source": "https://docs.seltz.ai/api-reference/search",
+            "comment": "`fields.content` selects document text (on by default when `fields` is unset).",
+        },
+        "highlights": {
+            "source": "https://docs.seltz.ai/api-reference/search",
+            "comment": "`fields.snippets` returns the document's highest-scoring passages.",
+        },
+        "news": {
+            "source": "https://docs.seltz.ai/api-reference/search",
+            "comment": "`scope=\"news\"` restricts results to the news vertical.",
+        },
+        "answer": {
+            "source": "https://docs.seltz.ai/api-reference/answer",
+            "comment": "Separate `POST /v1/answer` endpoint returns a cited Markdown answer plus citations.",
+        },
+        "snippet": {
+            "source": "https://docs.seltz.ai/api-reference/search",
+            "comment": "`documents[].snippets[]` carry the passage text; documents have no title field.",
         },
     },
     "brave": {

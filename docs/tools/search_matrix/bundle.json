@@ -4601,6 +4601,199 @@
     }
   },
   {
+    "name": "Seltz",
+    "links": {
+      "docs": "https://docs.seltz.ai/api-reference/search",
+      "github": "https://github.com/dhruv-anand-aintech/anysearch",
+      "website": "https://seltz.ai",
+      "slug": "seltz"
+    },
+    "env_keys": {
+      "value": "SELTZ_API_KEY",
+      "source_url": "https://docs.seltz.ai/quickstart",
+      "comment": "API keys and configuration variables documented by the provider."
+    },
+    "python_extra": {
+      "value": "seltz",
+      "source_url": "https://pypi.org/project/seltz/",
+      "comment": "Optional PyPI package: seltz (install via anysearch-sdk extra `seltz`)."
+    },
+    "requires_key": {
+      "support": "full",
+      "source_url": "https://docs.seltz.ai/quickstart",
+      "comment": "Valid API key required for every request."
+    },
+    "snippet": {
+      "support": "full",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "`documents[].snippets[]` carry the passage text; documents have no title field."
+    },
+    "domains": {
+      "support": "full",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "`include_domains` / `exclude_domains` on POST /v1/search."
+    },
+    "country": {
+      "support": "none",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "Country (gl)"
+    },
+    "language": {
+      "support": "none",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "Language"
+    },
+    "date": {
+      "support": "full",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "`from_date` / `to_date` accept ISO dates, datetimes, or `now-7d` offsets."
+    },
+    "safe_search": {
+      "support": "none",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "Safe search"
+    },
+    "answer": {
+      "support": "full",
+      "source_url": "https://docs.seltz.ai/api-reference/answer",
+      "comment": "Separate `POST /v1/answer` endpoint returns a cited Markdown answer plus citations."
+    },
+    "content": {
+      "support": "full",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "`fields.content` selects document text (on by default when `fields` is unset)."
+    },
+    "summary": {
+      "support": "none",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "AI per-result summary"
+    },
+    "highlights": {
+      "support": "full",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "`fields.snippets` returns the document's highest-scoring passages."
+    },
+    "news": {
+      "support": "full",
+      "source_url": "https://docs.seltz.ai/api-reference/search",
+      "comment": "`scope=\"news\"` restricts results to the news vertical."
+    },
+    "mode": {
+      "values": [
+        "fast",
+        "balanced"
+      ],
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": "Search `tier`: `base`\u2192fast (first-stage ranking, >200 ms) and `pro`\u2192balanced (one extra reranking stage, 200\u2013500 ms, the default). Answer maps the same knob to `model` (`seltz-base` / `seltz-pro`). Seltz has no deeper search tier; its separate Agent API (`effort` low\u2013max) is not mapped to `mode`."
+    },
+    "pricing_per_1k": {
+      "value": "Search base $3 / 1K, pro $5 / 1K; Answer base $6 / 1K, pro $7 / 1K; Fetch $1 / 1K URLs; Agent $0.25-$2.00 per run",
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": "Units and commitments differ; do not rank these as equivalent flat per-query prices. Pricing page reviewed 2026-11-26; signup promotions can exceed the documented $20 free-request credit.",
+      "primary_price": {
+        "amount_usd_per_1k": 5,
+        "billing_unit": "Search Pro requests",
+        "basis": "Default pro tier with the extra reranking stage; base tier lists $3 / 1K",
+        "source_url": "https://docs.seltz.ai/pricing",
+        "checked_at": "2026-11-26"
+      },
+      "lowest_price": {
+        "amount_usd_per_1k": 3,
+        "billing_unit": "Search Base requests",
+        "basis": "Base tier first-stage ranking only; Answer ($6-$7 / 1K), Fetch ($1 / 1K URLs) and Agent ($0.25-$2.00 per run) bill separately",
+        "source_url": "https://docs.seltz.ai/pricing",
+        "checked_at": "2026-11-26"
+      },
+      "links": {
+        "Official source 1": "https://docs.seltz.ai/api-reference/search",
+        "Official source 2": "https://docs.seltz.ai/api-reference/answer",
+        "Official source 3": "https://seltz.ai/pricing"
+      }
+    },
+    "free_tier_limits": {
+      "value": "$20 of free requests for new accounts; no card",
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": "Trial, monthly credits and model-tool promotions are distinct. Pricing page reviewed 2026-11-26; signup promotions can exceed the documented $20 free-request credit.",
+      "links": {
+        "Official source 1": "https://docs.seltz.ai/api-reference/search",
+        "Official source 2": "https://docs.seltz.ai/api-reference/answer",
+        "Official source 3": "https://seltz.ai/pricing"
+      }
+    },
+    "p50_latency": {
+      "value": "Historical July 2026: base: >200 ms; pro: 200\u2013500 ms (provider tier ranges)",
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": "Historical evidence retained from July 2026; not remeasured or claimed current. Seltz publishes tier latency bands, not percentiles, and no independent benchmark of its API was found."
+    },
+    "notes": "Native SDK package: seltz. Search (`POST /v1/search`) and Answer (`POST /v1/answer`) are in both SDKs. `scope` selects the vertical (web, news, wikipedia, people, companies, financial-reports) so `search_type=news` maps to `scope=\"news\"`. Documents carry URLs, snippets, content and structured properties but no per-result title, so `title` stays unset unless `properties` supplies one. Answer requests have no domain or date filters, so domain filters become `site:` operators in the query and date filters are dropped.",
+    "api_category": {
+      "value": "Standalone search API",
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": ""
+    },
+    "api_status": {
+      "value": "Available",
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": "Pricing page reviewed 2026-11-26; signup promotions can exceed the documented $20 free-request credit.",
+      "links": {
+        "Official source 1": "https://docs.seltz.ai/api-reference/search",
+        "Official source 2": "https://docs.seltz.ai/api-reference/answer",
+        "Official source 3": "https://seltz.ai/pricing"
+      }
+    },
+    "native_api": {
+      "value": "Agent-oriented search over Seltz's own index: POST /v1/search returns documents with URL, snippets, content and structured properties, plus a separate /v1/answer synthesis endpoint and vertical scopes (web, news, wikipedia, people, companies, financial-reports).",
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": "Pricing page reviewed 2026-11-26; signup promotions can exceed the documented $20 free-request credit.",
+      "links": {
+        "Official source 1": "https://docs.seltz.ai/api-reference/search",
+        "Official source 2": "https://docs.seltz.ai/api-reference/answer",
+        "Official source 3": "https://seltz.ai/pricing"
+      }
+    },
+    "rate_limits": {
+      "value": "No numeric per-second limits published; free tier is standard, paid tiers higher, and search/answer return 429 RATE_LIMITED when exceeded",
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": "Pricing page reviewed 2026-11-26; signup promotions can exceed the documented $20 free-request credit.",
+      "links": {
+        "Official source 1": "https://docs.seltz.ai/api-reference/search",
+        "Official source 2": "https://docs.seltz.ai/api-reference/answer",
+        "Official source 3": "https://seltz.ai/pricing"
+      }
+    },
+    "checked_at": {
+      "value": "2026-11-26",
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": "Official public documentation reviewed; no paid API or benchmark run. Pricing page reviewed 2026-11-26; signup promotions can exceed the documented $20 free-request credit.",
+      "links": {
+        "Official source 1": "https://docs.seltz.ai/api-reference/search",
+        "Official source 2": "https://docs.seltz.ai/api-reference/answer",
+        "Official source 3": "https://seltz.ai/pricing"
+      }
+    },
+    "capability_basis": {
+      "value": "Existing SDK mappings",
+      "source_url": "https://docs.seltz.ai/pricing",
+      "comment": "SDK availability is separate from native provider capability. Each native feature cell carries its own checked date and evidence."
+    },
+    "sdk_support": {
+      "value": "Python + TypeScript adapters",
+      "source_url": "https://github.com/dhruv-anand-aintech/anysearch",
+      "comment": "SDK adapter availability only. See Capability basis for the feature rows; native features do not imply an SDK adapter."
+    },
+    "evidence": {
+      "checked_at": "2026-11-26",
+      "source_urls": [
+        "https://docs.seltz.ai/pricing",
+        "https://docs.seltz.ai/api-reference/search",
+        "https://docs.seltz.ai/api-reference/answer",
+        "https://seltz.ai/pricing"
+      ],
+      "effective_date": null,
+      "method": "official documentation; no new benchmarks"
+    }
+  },
+  {
     "name": "Serper",
     "links": {
       "docs": "https://serper.dev/docs",

@@ -663,6 +663,36 @@
       },
       "caveat": "Pricing page reviewed 2026-11-23: the free plan table lists 1,000 credits once at signup, not refilled."
     },
+    "seltz": {
+      "source_url": "https://docs.seltz.ai/pricing",
+      "pricing": "Search base $3 / 1K, pro $5 / 1K; Answer base $6 / 1K, pro $7 / 1K; Fetch $1 / 1K URLs; Agent $0.25-$2.00 per run",
+      "free": "$20 of free requests for new accounts; no card",
+      "limits": "No numeric per-second limits published; free tier is standard, paid tiers higher, and search/answer return 429 RATE_LIMITED when exceeded",
+      "overview": "Agent-oriented search over Seltz's own index: POST /v1/search returns documents with URL, snippets, content and structured properties, plus a separate /v1/answer synthesis endpoint and vertical scopes (web, news, wikipedia, people, companies, financial-reports).",
+      "category": "Standalone search API",
+      "status": "Available",
+      "checked_at": "2026-11-26",
+      "sources": [
+        "https://docs.seltz.ai/api-reference/search",
+        "https://docs.seltz.ai/api-reference/answer",
+        "https://seltz.ai/pricing"
+      ],
+      "primary_price": {
+        "amount_usd_per_1k": 5,
+        "billing_unit": "Search Pro requests",
+        "basis": "Default pro tier with the extra reranking stage; base tier lists $3 / 1K",
+        "source_url": "https://docs.seltz.ai/pricing",
+        "checked_at": "2026-11-26"
+      },
+      "lowest_price": {
+        "amount_usd_per_1k": 3,
+        "billing_unit": "Search Base requests",
+        "basis": "Base tier first-stage ranking only; Answer ($6-$7 / 1K), Fetch ($1 / 1K URLs) and Agent ($0.25-$2.00 per run) bill separately",
+        "source_url": "https://docs.seltz.ai/pricing",
+        "checked_at": "2026-11-26"
+      },
+      "caveat": "Pricing page reviewed 2026-11-26; signup promotions can exceed the documented $20 free-request credit."
+    },
     "octen": {
       "source_url": "https://octen.ai/pricing",
       "pricing": "Pulse Lite $0.10 / 1K calls, Standard $0.20; Web Search promotional $1 / 1K (normally $5), Premier $4 / 1K; content charges vary",
