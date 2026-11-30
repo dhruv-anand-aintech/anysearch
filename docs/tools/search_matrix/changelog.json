@@ -4,8 +4,8 @@
   "entries": [
     {
       "date": "2026-11-30",
-      "commit": "",
-      "title": "Unreleased matrix update",
+      "commit": "665080a",
+      "title": "docs(matrix): add Seltz provider evidence",
       "items": [
         {
           "summary": "Seltz added to the comparison",
