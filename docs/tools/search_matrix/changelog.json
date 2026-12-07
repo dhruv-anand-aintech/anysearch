@@ -4,8 +4,8 @@
   "entries": [
     {
       "date": "2026-12-07",
-      "commit": "",
-      "title": "Unreleased matrix update",
+      "commit": "2f510f5",
+      "title": "docs(matrix): add Staan search comparison",
       "items": [
         {
           "summary": "Staan added to the comparison",
