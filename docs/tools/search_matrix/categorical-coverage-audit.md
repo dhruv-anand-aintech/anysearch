@@ -110,3 +110,16 @@ Legend: full = supported; partial = indirect/conditional/limited; none = not exp
 | tinyfish | highlights | unknown | none | 2026-10-21 | [Results expose plain snippet text with no highlight offsets or marked terms.](https://docs.tinyfish.ai/search-api/reference)  |
 | tinyfish | news | unknown | full | 2026-10-21 | [domain_type=news returns news articles with publisher and date fields.](https://docs.tinyfish.ai/search-api/reference)  |
 | tinyfish | mode | [] |  | 2026-10-21 | [No named fast/balanced/deep search tiers; the single Search endpoint is configured by result count, domain_type and date filters.](https://docs.tinyfish.ai/search-api/reference)  |
+| staan | requires_key | unknown | full | 2026-12-07 | [Bearer API key required.](https://docs.staan.ai/docs/web-search)  |
+| staan | snippet | unknown | full | 2026-12-07 | [Ranked results include snippets.](https://docs.staan.ai/docs/web-search)  |
+| staan | domains | unknown | full | 2026-12-07 | [POST supports include and exclude domain filters.](https://docs.staan.ai/docs/web-search)  |
+| staan | country | unknown | full | 2026-12-07 | [Market selects region and language.](https://docs.staan.ai/docs/web-search)  |
+| staan | language | unknown | full | 2026-12-07 | [Market selects language and region.](https://docs.staan.ai/docs/web-search)  |
+| staan | date | unknown | unknown | 2026-12-07 | [Publication date may be returned; a date filter was not verified.](https://docs.staan.ai/docs/web-search)  |
+| staan | safe_search | unknown | unknown | 2026-12-07 | [Safe-search parameter not verified in the Web Search documentation.](https://docs.staan.ai/docs/web-search)  |
+| staan | answer | unknown | unknown | 2026-12-07 | [A separate answer API exists; access and pricing were not verified.](https://docs.staan.ai/docs/web-search)  |
+| staan | content | unknown | full | 2026-12-07 | [Web Search for AI can return full page content.](https://docs.staan.ai/docs/web-for-ai)  |
+| staan | summary | unknown | unknown | 2026-12-07 | [Per-result summaries were not verified.](https://docs.staan.ai/docs/web-search)  |
+| staan | highlights | unknown | full | 2026-12-07 | [Web Search for AI provides scored passages.](https://docs.staan.ai/docs/web-for-ai)  |
+| staan | news | unknown | unknown | 2026-12-07 | [Separate news search availability is not verified in the Web Search API reference.](https://docs.staan.ai/docs/web-search)  |
+| staan | mode | [] |  | 2026-12-07 | [No unified SDK mode mapping; optional enrichment is configured through request parameters.](https://docs.staan.ai/docs/web-for-ai)  |

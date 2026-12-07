@@ -4962,6 +4962,221 @@
     }
   },
   {
+    "name": "Staan",
+    "links": {
+      "slug": "staan",
+      "docs": "https://docs.staan.ai/docs/web-search",
+      "website": "https://staan.ai"
+    },
+    "env_keys": {
+      "value": "Not integrated",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": "Comparison only; anysearch does not read a key for this provider."
+    },
+    "python_extra": {
+      "value": "Not integrated",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": ""
+    },
+    "mode": {
+      "values": [],
+      "comment": "No unified SDK mode mapping; optional enrichment is configured through request parameters.",
+      "source_url": "https://docs.staan.ai/docs/web-for-ai",
+      "checked_at": "2026-12-07"
+    },
+    "p50_latency": {
+      "value": "No current comparable measurement verified",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": ""
+    },
+    "notes": "Comparison only; no anysearch SDK adapter is claimed.",
+    "comparison_only": true,
+    "requires_key": {
+      "support": "full",
+      "comment": "Bearer API key required.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "snippet": {
+      "support": "full",
+      "comment": "Ranked results include snippets.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "domains": {
+      "support": "full",
+      "comment": "POST supports include and exclude domain filters.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "country": {
+      "support": "full",
+      "comment": "Market selects region and language.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "language": {
+      "support": "full",
+      "comment": "Market selects language and region.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "date": {
+      "support": "unknown",
+      "comment": "Publication date may be returned; a date filter was not verified.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "safe_search": {
+      "support": "unknown",
+      "comment": "Safe-search parameter not verified in the Web Search documentation.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "answer": {
+      "support": "unknown",
+      "comment": "A separate answer API exists; access and pricing were not verified.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "content": {
+      "support": "full",
+      "comment": "Web Search for AI can return full page content.",
+      "source_url": "https://docs.staan.ai/docs/web-for-ai",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "summary": {
+      "support": "unknown",
+      "comment": "Per-result summaries were not verified.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "highlights": {
+      "support": "full",
+      "comment": "Web Search for AI provides scored passages.",
+      "source_url": "https://docs.staan.ai/docs/web-for-ai",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "news": {
+      "support": "unknown",
+      "comment": "Separate news search availability is not verified in the Web Search API reference.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "checked_at": "2026-12-07",
+      "basis": "native API documentation"
+    },
+    "api_category": {
+      "value": "Standalone search API",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": ""
+    },
+    "api_status": {
+      "value": "Available",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": "Comparison only; no anysearch SDK adapter. Pricing in euros is excluded from USD sorting.",
+      "links": {
+        "Official source 1": "https://docs.staan.ai/",
+        "Official source 2": "https://docs.staan.ai/docs/web-for-ai",
+        "Official source 3": "https://staan.ai/auth/logout/callback"
+      }
+    },
+    "native_api": {
+      "value": "European web search with market, domain filters, ranked snippets; Web Search for AI adds scored passages and full page content.",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": "Comparison only; no anysearch SDK adapter. Pricing in euros is excluded from USD sorting.",
+      "links": {
+        "Official source 1": "https://docs.staan.ai/",
+        "Official source 2": "https://docs.staan.ai/docs/web-for-ai",
+        "Official source 3": "https://staan.ai/auth/logout/callback"
+      }
+    },
+    "rate_limits": {
+      "value": "20 requests/s; 10 results per page; offset 0-30; query up to 400 characters",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": "Comparison only; no anysearch SDK adapter. Pricing in euros is excluded from USD sorting.",
+      "links": {
+        "Official source 1": "https://docs.staan.ai/",
+        "Official source 2": "https://docs.staan.ai/docs/web-for-ai",
+        "Official source 3": "https://staan.ai/auth/logout/callback"
+      }
+    },
+    "checked_at": {
+      "value": "2026-12-07",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": "Official public documentation reviewed; no paid API or benchmark run. Comparison only; no anysearch SDK adapter. Pricing in euros is excluded from USD sorting.",
+      "links": {
+        "Official source 1": "https://docs.staan.ai/",
+        "Official source 2": "https://docs.staan.ai/docs/web-for-ai",
+        "Official source 3": "https://staan.ai/auth/logout/callback"
+      }
+    },
+    "capability_basis": {
+      "value": "Native API \u2014 reviewed",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": "SDK availability is separate from native provider capability. Each native feature cell carries its own checked date and evidence."
+    },
+    "sdk_support": {
+      "value": "Comparison only \u2014 no adapter",
+      "source_url": "https://github.com/dhruv-anand-aintech/anysearch",
+      "comment": "SDK adapter availability only. See Capability basis for the feature rows; native features do not imply an SDK adapter."
+    },
+    "pricing_per_1k": {
+      "value": "Web Search \u20ac2 / 1K requests; Web Search for AI \u20ac4 / 1K requests",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": "Units and commitments differ; do not rank these as equivalent flat per-query prices. Comparison only; no anysearch SDK adapter. Pricing in euros is excluded from USD sorting.",
+      "primary_price": {
+        "amount_usd_per_1k": null,
+        "billing_unit": "Web Search requests, priced in EUR",
+        "basis": "\u20ac2 per 1K; no currency conversion applied",
+        "source_url": "https://docs.staan.ai/",
+        "checked_at": "2026-12-07"
+      },
+      "lowest_price": {
+        "amount_usd_per_1k": null,
+        "billing_unit": "Web Search requests, priced in EUR",
+        "basis": "\u20ac2 per 1K; no currency conversion applied",
+        "source_url": "https://docs.staan.ai/",
+        "checked_at": "2026-12-07"
+      },
+      "links": {
+        "Official source 1": "https://docs.staan.ai/",
+        "Official source 2": "https://docs.staan.ai/docs/web-for-ai",
+        "Official source 3": "https://staan.ai/auth/logout/callback"
+      }
+    },
+    "free_tier_limits": {
+      "value": "1,000 Web Search requests/month",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "comment": "Trial, monthly credits and model-tool promotions are distinct. Comparison only; no anysearch SDK adapter. Pricing in euros is excluded from USD sorting.",
+      "links": {
+        "Official source 1": "https://docs.staan.ai/",
+        "Official source 2": "https://docs.staan.ai/docs/web-for-ai",
+        "Official source 3": "https://staan.ai/auth/logout/callback"
+      }
+    },
+    "evidence": {
+      "checked_at": "2026-12-07",
+      "source_urls": [
+        "https://docs.staan.ai/docs/web-search",
+        "https://docs.staan.ai/",
+        "https://docs.staan.ai/docs/web-for-ai",
+        "https://staan.ai/auth/logout/callback"
+      ],
+      "effective_date": null,
+      "method": "official documentation; no new benchmarks"
+    }
+  },
+  {
     "name": "Tavily",
     "links": {
       "docs": "https://docs.tavily.com/documentation/api-reference/endpoint/search",

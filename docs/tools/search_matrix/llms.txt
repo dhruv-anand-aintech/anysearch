@@ -1,6 +1,6 @@
 # anysearch Search API Provider Matrix
 
-Offerings: 34. Native API facts and existing anysearch SDK mappings; comparison-only entries have no adapter.
+Offerings: 35. Native API facts and existing anysearch SDK mappings; comparison-only entries have no adapter.
 
 ## Anthropic Web Search
 - Docs: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
@@ -701,6 +701,31 @@ Offerings: 34. Native API facts and existing anysearch SDK mappings; comparison-
 - Evidence checked: 2026-10-21
 - Limits / billing caveats: Starter 50 QPS; larger tiers 100/200/300 QPS; credits expire after 6 months
 - Capability basis: Existing SDK mappings
+
+## Staan
+- Docs: https://docs.staan.ai/docs/web-search
+- Env: Not integrated
+- Domain filters: full
+- Country: full
+- Language: full
+- Date range: unknown
+- Safe search: unknown
+- Mode: none
+- Pricing / 1K: Web Search €2 / 1K requests; Web Search for AI €4 / 1K requests
+- Free tier limits: 1,000 Web Search requests/month
+- Latency by tier: No current comparable measurement verified
+- AI Answer: unknown
+- Full text: full
+- Summary: unknown
+- Highlights: full
+- News: unknown
+- Product category: Standalone search API
+- Availability: Available
+- Native API overview: European web search with market, domain filters, ranked snippets; Web Search for AI adds scored passages and full page content.
+- anysearch SDK: Comparison only — no adapter
+- Evidence checked: 2026-12-07
+- Limits / billing caveats: 20 requests/s; 10 results per page; offset 0-30; query up to 400 characters
+- Capability basis: Native API — reviewed
 
 ## Tavily
 - Docs: https://docs.tavily.com/documentation/api-reference/endpoint/search

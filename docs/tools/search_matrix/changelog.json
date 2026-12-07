@@ -1,7 +1,19 @@
 {
-  "version": "1.9.0",
-  "entry_count": 1055,
+  "version": "1.10.0",
+  "entry_count": 1056,
   "entries": [
+    {
+      "date": "2026-12-07",
+      "commit": "",
+      "title": "Unreleased matrix update",
+      "items": [
+        {
+          "summary": "Staan added to the comparison",
+          "target": "cell-staan-requires-key"
+        }
+      ],
+      "version": "1.10.0"
+    },
     {
       "date": "2026-11-30",
       "commit": "665080a",

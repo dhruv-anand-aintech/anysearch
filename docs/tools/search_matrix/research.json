@@ -783,6 +783,38 @@
         "https://docs.keenable.ai/rate-limits",
         "https://docs.keenable.ai/authentication"
       ]
+    },
+    "staan": {
+      "name": "Staan",
+      "website": "https://staan.ai",
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "pricing": "Web Search \u20ac2 / 1K requests; Web Search for AI \u20ac4 / 1K requests",
+      "free": "1,000 Web Search requests/month",
+      "limits": "20 requests/s; 10 results per page; offset 0-30; query up to 400 characters",
+      "overview": "European web search with market, domain filters, ranked snippets; Web Search for AI adds scored passages and full page content.",
+      "category": "Standalone search API",
+      "status": "Available",
+      "checked_at": "2026-12-07",
+      "sources": [
+        "https://docs.staan.ai/",
+        "https://docs.staan.ai/docs/web-for-ai",
+        "https://staan.ai/auth/logout/callback"
+      ],
+      "primary_price": {
+        "amount_usd_per_1k": null,
+        "billing_unit": "Web Search requests, priced in EUR",
+        "basis": "\u20ac2 per 1K; no currency conversion applied",
+        "source_url": "https://docs.staan.ai/",
+        "checked_at": "2026-12-07"
+      },
+      "lowest_price": {
+        "amount_usd_per_1k": null,
+        "billing_unit": "Web Search requests, priced in EUR",
+        "basis": "\u20ac2 per 1K; no currency conversion applied",
+        "source_url": "https://docs.staan.ai/",
+        "checked_at": "2026-12-07"
+      },
+      "caveat": "Comparison only; no anysearch SDK adapter. Pricing in euros is excluded from USD sorting."
     }
   }
 }

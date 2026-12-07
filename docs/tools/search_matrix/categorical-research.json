@@ -894,6 +894,114 @@
           "basis": "native API documentation"
         }
       }
+    },
+    "staan": {
+      "source_url": "https://docs.staan.ai/docs/web-search",
+      "cells": {
+        "requires_key": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "Bearer API key required.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "snippet": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "Ranked results include snippets.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "domains": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "POST supports include and exclude domain filters.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "country": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "Market selects region and language.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "language": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "Market selects language and region.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "date": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "Publication date may be returned; a date filter was not verified.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "safe_search": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "Safe-search parameter not verified in the Web Search documentation.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "answer": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "A separate answer API exists; access and pricing were not verified.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "content": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "Web Search for AI can return full page content.",
+          "source_url": "https://docs.staan.ai/docs/web-for-ai",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "summary": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "Per-result summaries were not verified.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "highlights": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "Web Search for AI provides scored passages.",
+          "source_url": "https://docs.staan.ai/docs/web-for-ai",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        },
+        "news": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "Separate news search availability is not verified in the Web Search API reference.",
+          "source_url": "https://docs.staan.ai/docs/web-search",
+          "checked_at": "2026-12-07",
+          "basis": "native API documentation"
+        }
+      },
+      "mode": {
+        "prior_value": [],
+        "values": [],
+        "comment": "No unified SDK mode mapping; optional enrichment is configured through request parameters.",
+        "source_url": "https://docs.staan.ai/docs/web-for-ai",
+        "checked_at": "2026-12-07"
+      }
     }
   }
 }
