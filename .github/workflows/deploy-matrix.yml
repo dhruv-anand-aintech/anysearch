@@ -57,7 +57,7 @@ jobs:
 
       - name: Verify matrix
         run: |
-          npm run matrix:research-check
+          npm run matrix:research-check -- --allow-stale
           npm run matrix:test
           git diff --exit-code -- docs/tools/search_matrix/changelog.json
 

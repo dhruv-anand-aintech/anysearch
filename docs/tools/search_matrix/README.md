@@ -77,7 +77,7 @@ deliberately unranked in the price sort. Keenable was reviewed on October 22, 20
 dedicated capacity, with `pro` and `realtime` search modes.
 
 The visible evidence date comes from source review dates, not the build clock.
-`npm run matrix:research-check` rejects missing evidence or reviews older than 45 days.
+`npm run matrix:research-check` rejects missing evidence or reviews older than 45 days. Deployments use `--allow-stale` to warn about old reviews while preserving their dates; scheduled audits remain strict.
 Weekly CI validates the site and checks public source availability, uploading a report;
 it does **not** autonomously research changed commercial claims, advance review dates,
 or deploy scheduled builds. Review failures require a human/agent refresh of

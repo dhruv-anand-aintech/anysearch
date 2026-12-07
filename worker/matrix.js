@@ -93,7 +93,7 @@ function feedbackIssueUrl() {
 }
 
 function formatUpdatedLabel(iso) {
-  if (iso) return `Evidence checked ${String(iso).slice(0, 10)}`;
+  if (iso) return `Evidence checked ${String(iso).slice(0, 10)}${Date.now() - Date.parse(iso) > 45 * 86400000 ? " (review overdue)" : ""}`;
   const then = Date.parse(iso);
   if (!then) return "Review date unavailable";
   const diff = Math.max(0, Date.now() - then);
@@ -549,7 +549,7 @@ function providerDocsCell(agent) {
 }
 const { matrix, columns, groups, faviconOverrides } = JSON.parse(document.getElementById('payload').textContent);
 function formatUpdatedLabelClient(iso) {
-  if (iso) return 'Evidence checked ' + String(iso).slice(0,10);
+  if (iso) return 'Evidence checked ' + String(iso).slice(0,10) + (Date.now() - Date.parse(iso) > 45 * 86400000 ? ' (review overdue)' : '');
   var then = Date.parse(iso);
   if (!then) return 'Review date unavailable';
   var diff = Math.max(0, Date.now() - then);

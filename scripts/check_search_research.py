@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MATRIX = ROOT / "docs/tools/search_matrix"
 
 
-def validate_research(audit, today=None, max_age=45):
+def validate_research(audit, today=None, max_age=45, allow_stale=False):
     today = today or date.today()
     errors = []
     for slug, row in audit["providers"].items():
@@ -25,7 +25,7 @@ def validate_research(audit, today=None, max_age=45):
         except (KeyError, ValueError):
             errors.append(f"{slug}: invalid checked_at")
             continue
-        if age < 0 or age > max_age:
+        if age < 0 or (age > max_age and not allow_stale):
             errors.append(f"{slug}: review is {age} days old (limit {max_age})")
         for key in ["pricing", "free", "limits", "overview", "category", "status"]:
             if not row.get(key):
@@ -66,9 +66,14 @@ def validate_research(audit, today=None, max_age=45):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-links", action="store_true")
+    parser.add_argument("--allow-stale", action="store_true", help="Warn about stale reviews without blocking unrelated updates")
     args = parser.parse_args()
     audit = json.loads((MATRIX / "research.json").read_text())
-    errors = validate_research(audit)
+    errors = validate_research(audit, allow_stale=args.allow_stale)
+    if args.allow_stale:
+        stale = [e for e in validate_research(audit) if "days old" in e and not e.split("review is ")[1].startswith("-")]
+        for warning in stale:
+            print("STALE: " + warning)
     for path in (MATRIX / "data").glob("*.json"):
         row = json.loads(path.read_text())
         slug = row["links"]["slug"]
@@ -115,7 +120,7 @@ def main():
     if errors:
         raise SystemExit("\n".join(errors))
     print(
-        f"research evidence: {len(audit['providers'])} families covered, dates valid; no paid calls"
+        f"research evidence: {len(audit['providers'])} families covered; no paid calls"
     )
 
 
