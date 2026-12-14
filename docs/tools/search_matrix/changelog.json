@@ -4,8 +4,8 @@
   "entries": [
     {
       "date": "2026-12-14",
-      "commit": "",
-      "title": "Unreleased matrix update",
+      "commit": "ec087fc",
+      "title": "docs(matrix): refresh You and Tavily capabilities",
       "items": [
         {
           "summary": "Tavily: Availability evidence refreshed",
