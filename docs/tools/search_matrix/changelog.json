@@ -1,7 +1,63 @@
 {
-  "version": "1.10.0",
-  "entry_count": 1056,
+  "version": "1.10.1",
+  "entry_count": 1068,
   "entries": [
+    {
+      "date": "2026-12-14",
+      "commit": "",
+      "title": "Unreleased matrix update",
+      "items": [
+        {
+          "summary": "Tavily: Availability evidence refreshed",
+          "target": "cell-tavily-api-status"
+        },
+        {
+          "summary": "Tavily: Evidence checked evidence refreshed",
+          "target": "cell-tavily-checked-at"
+        },
+        {
+          "summary": "Tavily: Free tier limits evidence refreshed",
+          "target": "cell-tavily-free-tier-limits"
+        },
+        {
+          "summary": "Tavily: Native API overview evidence refreshed",
+          "target": "cell-tavily-native-api"
+        },
+        {
+          "summary": "Tavily: Pricing / 1K evidence refreshed",
+          "target": "cell-tavily-pricing-per-1k"
+        },
+        {
+          "summary": "Tavily: Limits / billing caveats updated to Development 100 RPM; paid production 1,000 RPM; rate limits shared per…",
+          "target": "cell-tavily-rate-limits"
+        },
+        {
+          "summary": "You: Availability evidence refreshed",
+          "target": "cell-you-api-status"
+        },
+        {
+          "summary": "You: Evidence checked evidence refreshed",
+          "target": "cell-you-checked-at"
+        },
+        {
+          "summary": "You: Free tier limits evidence refreshed",
+          "target": "cell-you-free-tier-limits"
+        },
+        {
+          "summary": "You: Native API overview updated to Web and news search; optional standard and pro knowledge modes include…",
+          "target": "cell-you-native-api"
+        },
+        {
+          "summary": "You: Pricing / 1K evidence refreshed",
+          "target": "cell-you-pricing-per-1k"
+        },
+        {
+          "summary": "You: Limits / billing caveats evidence refreshed",
+          "target": "cell-you-rate-limits"
+        }
+      ],
+      "version": "1.10.1"
+    },
     {
       "date": "2026-12-07",
       "commit": "2f510f5",

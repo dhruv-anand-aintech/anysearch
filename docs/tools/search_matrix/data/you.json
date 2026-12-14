@@ -88,7 +88,7 @@
   "pricing_per_1k": {
     "value": "Search $5 / 1K calls; live extraction +$1 / 1K pages; cached extraction no surcharge",
     "source_url": "https://you.com/docs/administration/billing",
-    "comment": "Units and commitments differ; do not rank these as equivalent flat per-query prices. ",
+    "comment": "Units and commitments differ; do not rank these as equivalent flat per-query prices. Search features reviewed against the provider changelog on 2026-12-14; pricing and other fields retain their existing review dates.",
     "primary_price": {
       "amount_usd_per_1k": 5,
       "billing_unit": "Search calls",
@@ -111,7 +111,7 @@
   "free_tier_limits": {
     "value": "$10 signup advertised on canonical pricing; keyless MCP 100 searches/day",
     "source_url": "https://you.com/docs/administration/billing",
-    "comment": "Trial, monthly credits and model-tool promotions are distinct. ",
+    "comment": "Trial, monthly credits and model-tool promotions are distinct. Search features reviewed against the provider changelog on 2026-12-14; pricing and other fields retain their existing review dates.",
     "links": {
       "Official source 1": "https://you.com/pricing",
       "Official source 2": "https://you.com/docs/changelog"
@@ -136,16 +136,16 @@
   "api_status": {
     "value": "Available",
     "source_url": "https://you.com/docs/administration/billing",
-    "comment": "",
+    "comment": "Search features reviewed against the provider changelog on 2026-12-14; pricing and other fields retain their existing review dates.",
     "links": {
       "Official source 1": "https://you.com/pricing",
       "Official source 2": "https://you.com/docs/changelog"
     }
   },
   "native_api": {
-    "value": "Web and news search with optional licensed knowledge results and extraction highlights. Inference Router added web search and extract tools on 2026-10-26; Research is separately priced.",
+    "value": "Web and news search; optional standard and pro knowledge modes include licensed facts and people/company data. Highlights support strict operators. Inference Router offers web search and extract tools; Research is separately priced.",
     "source_url": "https://you.com/docs/administration/billing",
-    "comment": "",
+    "comment": "Search features reviewed against the provider changelog on 2026-12-14; pricing and other fields retain their existing review dates.",
     "links": {
       "Official source 1": "https://you.com/pricing",
       "Official source 2": "https://you.com/docs/changelog"
@@ -154,7 +154,7 @@
   "rate_limits": {
     "value": "Up to 100 results; PAYG no minimum",
     "source_url": "https://you.com/docs/administration/billing",
-    "comment": "",
+    "comment": "Search features reviewed against the provider changelog on 2026-12-14; pricing and other fields retain their existing review dates.",
     "links": {
       "Official source 1": "https://you.com/pricing",
       "Official source 2": "https://you.com/docs/changelog"
@@ -163,7 +163,7 @@
   "checked_at": {
     "value": "2026-10-21",
     "source_url": "https://you.com/docs/administration/billing",
-    "comment": "Official public documentation reviewed; no paid API or benchmark run. ",
+    "comment": "Official public documentation reviewed; no paid API or benchmark run. Search features reviewed against the provider changelog on 2026-12-14; pricing and other fields retain their existing review dates.",
     "links": {
       "Official source 1": "https://you.com/pricing",
       "Official source 2": "https://you.com/docs/changelog"

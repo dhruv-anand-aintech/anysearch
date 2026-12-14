@@ -749,7 +749,7 @@ Offerings: 35. Native API facts and existing anysearch SDK mappings; comparison-
 - Native API overview: Search, extract, crawl and research are separate credit rules; do not price research as basic search.
 - anysearch SDK: Python + TypeScript adapters
 - Evidence checked: 2026-10-21
-- Limits / billing caveats: Development 100 RPM; paid production 1,000 RPM
+- Limits / billing caveats: Development 100 RPM; paid production 1,000 RPM; rate limits shared per user or organization across keys
 - Capability basis: Existing SDK mappings
 
 ## TinyFish
@@ -846,7 +846,7 @@ Offerings: 35. Native API facts and existing anysearch SDK mappings; comparison-
 - News: none
 - Product category: Standalone search API
 - Availability: Available
-- Native API overview: Web and news search with optional licensed knowledge results and extraction highlights. Inference Router added web search and extract tools on 2026-10-26; Research is separately priced.
+- Native API overview: Web and news search; optional standard and pro knowledge modes include licensed facts and people/company data. Highlights support strict operators. Inference Router offers web search and extract tools; Research is separately priced.
 - anysearch SDK: Python + TypeScript adapters
 - Evidence checked: 2026-10-21
 - Limits / billing caveats: Up to 100 results; PAYG no minimum

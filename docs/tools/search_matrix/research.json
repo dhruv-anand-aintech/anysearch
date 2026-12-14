@@ -90,14 +90,15 @@
       "source_url": "https://docs.tavily.com/documentation/api-credits",
       "pricing": "PAYG $8 / 1K basic; $16 / 1K advanced (1/2 credits); subscriptions differ",
       "free": "1,000 credits/month; no card",
-      "limits": "Development 100 RPM; paid production 1,000 RPM",
+      "limits": "Development 100 RPM; paid production 1,000 RPM; rate limits shared per user or organization across keys",
       "overview": "Search, extract, crawl and research are separate credit rules; do not price research as basic search.",
       "category": "Standalone search API",
       "status": "Available",
       "checked_at": "2026-10-21",
       "sources": [
         "https://docs.tavily.com/documentation/rate-limits",
-        "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+        "https://docs.tavily.com/documentation/api-reference/endpoint/search",
+        "https://docs.tavily.com/changelog"
       ],
       "primary_price": {
         "amount_usd_per_1k": 8,
@@ -112,7 +113,8 @@
         "basis": "PAYG basic $8 / 1K; advanced $16 / 1K; subscription commitment tiers differ",
         "source_url": "https://docs.tavily.com/documentation/api-credits",
         "checked_at": "2026-10-21"
-      }
+      },
+      "caveat": "Rate-limit scope reviewed against the provider changelog on 2026-12-14; plan limits and other fields retain their prior review dates."
     },
     "firecrawl": {
       "source_url": "https://www.firecrawl.dev/pricing",
@@ -173,7 +175,7 @@
       "pricing": "Search $5 / 1K calls; live extraction +$1 / 1K pages; cached extraction no surcharge",
       "free": "$10 signup advertised on canonical pricing; keyless MCP 100 searches/day",
       "limits": "Up to 100 results; PAYG no minimum",
-      "overview": "Web and news search with optional licensed knowledge results and extraction highlights. Inference Router added web search and extract tools on 2026-10-26; Research is separately priced.",
+      "overview": "Web and news search; optional standard and pro knowledge modes include licensed facts and people/company data. Highlights support strict operators. Inference Router offers web search and extract tools; Research is separately priced.",
       "category": "Standalone search API",
       "status": "Available",
       "checked_at": "2026-10-21",
@@ -194,7 +196,8 @@
         "basis": "Search $5 / 1K; live extraction is an add-on, cached extraction is free",
         "source_url": "https://you.com/docs/administration/billing",
         "checked_at": "2026-10-21"
-      }
+      },
+      "caveat": "Search features reviewed against the provider changelog on 2026-12-14; pricing and other fields retain their existing review dates."
     },
     "linkup": {
       "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
