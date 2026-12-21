@@ -736,7 +736,7 @@ Offerings: 35. Native API facts and existing anysearch SDK mappings; comparison-
 - Date range: full
 - Safe search: none
 - Mode: fast, balanced, deep
-- Pricing / 1K: PAYG $8 / 1K basic; $16 / 1K advanced (1/2 credits); subscriptions differ
+- Pricing / 1K: PAYG $8 / 1K basic; $16 / 1K advanced; subscriptions $5-$7.50 / 1K basic with monthly commitment
 - Free tier limits: 1,000 credits/month; no card
 - Latency by tier: Historical July 2026: ultra-fast: 0.37s p50 / 0.46s p95; fast/basic/advanced/research: not published
 - AI Answer: full
@@ -749,7 +749,7 @@ Offerings: 35. Native API facts and existing anysearch SDK mappings; comparison-
 - Native API overview: Search, extract, crawl and research are separate credit rules; do not price research as basic search.
 - anysearch SDK: Python + TypeScript adapters
 - Evidence checked: 2026-10-21
-- Limits / billing caveats: Development 100 RPM; paid production 1,000 RPM; rate limits shared per user or organization across keys
+- Limits / billing caveats: Free 100 RPM; PAYG and Project/Bootstrap/Startup 1,000 RPM; Growth/Scale 1,500 RPM; shared per user or organization across keys; crawl/map 100 RPM, research 20 RPM
 - Capability basis: Existing SDK mappings
 
 ## TinyFish
