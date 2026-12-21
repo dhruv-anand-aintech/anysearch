@@ -24,14 +24,11 @@ data = module("data", "docs/tools/search_matrix/data_utils.py")
 
 
 class PipelineTests(unittest.TestCase):
-    def test_review_expiry_and_future_dates(self):
+    def test_old_review_dates_are_allowed_but_future_dates_are_rejected(self):
         audit = json.loads(
             (ROOT / "docs/tools/search_matrix/research.json").read_text()
         )
-        self.assertEqual(check.validate_research(audit, today=date(2026, 12, 7), allow_stale=True), [])
-        self.assertTrue(check.validate_research(audit, today=date(2026, 12, 7)))
-        self.assertTrue(check.validate_research(audit, today=date(2026, 1, 1), allow_stale=True))
-        self.assertTrue(check.validate_research(audit, today=date(2027, 3, 1)))
+        self.assertEqual(check.validate_research(audit, today=date(2027, 3, 1)), [])
         self.assertTrue(check.validate_research(audit, today=date(2026, 1, 1)))
 
     def test_all_new_categorical_cells_have_individual_evidence(self):

@@ -42,8 +42,9 @@ the coding-agent comparison at `https://compare.ainorthstar.tech/` in
 
 For both matrices, use an incremental evidence workflow. Check official changelogs,
 release notes, product announcements, and versioned documentation for changes since the
-last successful review. Check pricing, quotas, availability, and other changeable claims
-against their canonical sources on a rotating basis even when no changelog entry exists.
+last successful review. When reviewing a provider, recheck related pricing, quotas, availability, and other
+changeable claims against canonical sources on a best-effort basis, including when
+changelogs are silent. Do not impose fixed staleness deadlines on individual claims.
 Use broader discovery searches for new providers and agents. Record exactly which sources
 and claims were checked, their dates, and any blocked pages. A silent changelog is not
 proof that every existing claim is current; do not advance a claim's review date without

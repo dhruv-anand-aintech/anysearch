@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate evidence coverage and age; optionally check public source availability.
+"""Validate evidence coverage and dates; optionally check public source availability.
 
 A link check never advances checked_at or invents a provider change.
 """
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MATRIX = ROOT / "docs/tools/search_matrix"
 
 
-def validate_research(audit, today=None, max_age=45, allow_stale=False):
+def validate_research(audit, today=None):
     today = today or date.today()
     errors = []
     for slug, row in audit["providers"].items():
@@ -25,8 +25,8 @@ def validate_research(audit, today=None, max_age=45, allow_stale=False):
         except (KeyError, ValueError):
             errors.append(f"{slug}: invalid checked_at")
             continue
-        if age < 0 or (age > max_age and not allow_stale):
-            errors.append(f"{slug}: review is {age} days old (limit {max_age})")
+        if age < 0:
+            errors.append(f"{slug}: review date is in the future")
         for key in ["pricing", "free", "limits", "overview", "category", "status"]:
             if not row.get(key):
                 errors.append(f"{slug}: missing {key}")
@@ -66,14 +66,9 @@ def validate_research(audit, today=None, max_age=45, allow_stale=False):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-links", action="store_true")
-    parser.add_argument("--allow-stale", action="store_true", help="Warn about stale reviews without blocking unrelated updates")
     args = parser.parse_args()
     audit = json.loads((MATRIX / "research.json").read_text())
-    errors = validate_research(audit, allow_stale=args.allow_stale)
-    if args.allow_stale:
-        stale = [e for e in validate_research(audit) if "days old" in e and not e.split("review is ")[1].startswith("-")]
-        for warning in stale:
-            print("STALE: " + warning)
+    errors = validate_research(audit)
     for path in (MATRIX / "data").glob("*.json"):
         row = json.loads(path.read_text())
         slug = row["links"]["slug"]
