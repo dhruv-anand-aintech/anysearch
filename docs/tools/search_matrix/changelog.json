@@ -1,7 +1,39 @@
 {
-  "version": "1.10.1",
-  "entry_count": 1068,
+  "version": "1.10.2",
+  "entry_count": 1074,
   "entries": [
+    {
+      "date": "2026-12-21",
+      "commit": "cb7a8cc",
+      "title": "fix(matrix): refresh Tavily pricing and rate limits",
+      "items": [
+        {
+          "summary": "Tavily: Availability evidence refreshed",
+          "target": "cell-tavily-api-status"
+        },
+        {
+          "summary": "Tavily: Evidence checked evidence refreshed",
+          "target": "cell-tavily-checked-at"
+        },
+        {
+          "summary": "Tavily: Free tier limits evidence refreshed",
+          "target": "cell-tavily-free-tier-limits"
+        },
+        {
+          "summary": "Tavily: Native API overview evidence refreshed",
+          "target": "cell-tavily-native-api"
+        },
+        {
+          "summary": "Tavily: Pricing / 1K updated to PAYG $8 / 1K basic; $16 / 1K advanced; subscriptions $5-$7.50 / 1K basi…",
+          "target": "cell-tavily-pricing-per-1k"
+        },
+        {
+          "summary": "Tavily: Limits / billing caveats updated to Free 100 RPM; PAYG and Project/Bootstrap/Startup 1,000 RPM; Growth/Scal…",
+          "target": "cell-tavily-rate-limits"
+        }
+      ],
+      "version": "1.10.2"
+    },
     {
       "date": "2026-12-14",
       "commit": "ec087fc",
