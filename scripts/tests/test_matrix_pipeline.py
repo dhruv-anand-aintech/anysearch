@@ -34,11 +34,11 @@ class PipelineTests(unittest.TestCase):
     def test_all_new_categorical_cells_have_individual_evidence(self):
         folder = ROOT / "docs/tools/search_matrix"
         review = json.loads((folder / "categorical-research.json").read_text())
-        self.assertEqual(len(review["providers"]), 9)
-        self.assertEqual(sum(len(p["cells"]) for p in review["providers"].values()), 108)
+        self.assertGreaterEqual(len(review["providers"]), 10)
+        self.assertTrue(all(len(p["cells"]) == 12 for p in review["providers"].values()))
         for slug, native in review["providers"].items():
             row = json.loads((folder / "data" / (slug + ".json")).read_text())
-            if slug in ("bing_legacy", "staan"):
+            if slug in ("bing_legacy", "staan", "anysearch_com"):
                 self.assertTrue(row["comparison_only"])
                 self.assertEqual(row["mode"]["values"], native["mode"]["values"])
                 for key, source in native["cells"].items():

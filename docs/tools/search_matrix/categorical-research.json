@@ -1002,6 +1002,114 @@
         "source_url": "https://docs.staan.ai/docs/web-for-ai",
         "checked_at": "2026-12-07"
       }
+    },
+    "anysearch_com": {
+      "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+      "cells": {
+        "requires_key": {
+          "prior_value": "unknown",
+          "support": "partial",
+          "comment": "Anonymous search permits 20 calls per day per IP; registered access uses a bearer API key.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "snippet": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "Search results may include a snippet when available.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "domains": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "General search documentation does not establish hostname include or exclude filters; vertical domain tags select topics.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "country": {
+          "prior_value": "unknown",
+          "support": "partial",
+          "comment": "The zone parameter selects cn or intl rather than an arbitrary country.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "language": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "The language parameter selects a preferred language.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "date": {
+          "prior_value": "unknown",
+          "support": "none",
+          "comment": "General search does not support publication-date filtering; published_at may appear in results.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "safe_search": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "Safe-search controls were not verified in the general search reference.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "answer": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "An answer-generation option was not verified in the general search reference.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "content": {
+          "prior_value": "unknown",
+          "support": "full",
+          "comment": "Search results may include cleaned page content when available; separate URL extraction is also available.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "summary": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "The documentation describes optional snippets but does not establish an independently generated per-result summary.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "highlights": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "Query-focused passage highlighting was not verified in the general search reference.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        },
+        "news": {
+          "prior_value": "unknown",
+          "support": "unknown",
+          "comment": "A dedicated news search capability was not verified in the general search reference.",
+          "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+          "checked_at": "2026-12-28",
+          "basis": "native API documentation"
+        }
+      },
+      "mode": {
+        "prior_value": [],
+        "values": [],
+        "comment": "No comparable fast, balanced, or deep search mode documented.",
+        "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+        "checked_at": "2026-12-28"
+      }
     }
   }
 }

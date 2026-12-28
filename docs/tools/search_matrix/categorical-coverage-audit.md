@@ -123,3 +123,16 @@ Legend: full = supported; partial = indirect/conditional/limited; none = not exp
 | staan | highlights | unknown | full | 2026-12-07 | [Web Search for AI provides scored passages.](https://docs.staan.ai/docs/web-for-ai)  |
 | staan | news | unknown | unknown | 2026-12-07 | [Separate news search availability is not verified in the Web Search API reference.](https://docs.staan.ai/docs/web-search)  |
 | staan | mode | [] |  | 2026-12-07 | [No unified SDK mode mapping; optional enrichment is configured through request parameters.](https://docs.staan.ai/docs/web-for-ai)  |
+| anysearch_com | requires_key | unknown | partial | 2026-12-28 | [Anonymous search permits 20 calls per day per IP; registered access uses a bearer API key.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | snippet | unknown | full | 2026-12-28 | [Search results may include a snippet when available.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | domains | unknown | unknown | 2026-12-28 | [General search documentation does not establish hostname include or exclude filters; vertical domain tags select topics.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | country | unknown | partial | 2026-12-28 | [The zone parameter selects cn or intl rather than an arbitrary country.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | language | unknown | full | 2026-12-28 | [The language parameter selects a preferred language.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | date | unknown | none | 2026-12-28 | [General search does not support publication-date filtering; published_at may appear in results.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | safe_search | unknown | unknown | 2026-12-28 | [Safe-search controls were not verified in the general search reference.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | answer | unknown | unknown | 2026-12-28 | [An answer-generation option was not verified in the general search reference.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | content | unknown | full | 2026-12-28 | [Search results may include cleaned page content when available; separate URL extraction is also available.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | summary | unknown | unknown | 2026-12-28 | [The documentation describes optional snippets but does not establish an independently generated per-result summary.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | highlights | unknown | unknown | 2026-12-28 | [Query-focused passage highlighting was not verified in the general search reference.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | news | unknown | unknown | 2026-12-28 | [A dedicated news search capability was not verified in the general search reference.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |
+| anysearch_com | mode | [] |  | 2026-12-28 | [No comparable fast, balanced, or deep search mode documented.](https://www.anysearch.com/docs/api-endpoints/v1-search)  |

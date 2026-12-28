@@ -818,6 +818,38 @@
         "checked_at": "2026-12-07"
       },
       "caveat": "Comparison only; no anysearch SDK adapter. Pricing in euros is excluded from USD sorting."
+    },
+    "anysearch_com": {
+      "name": "AnySearch.com",
+      "website": "https://www.anysearch.com",
+      "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+      "pricing": "Pro promotional $3 / 1K calls (regular $5); one-time pack",
+      "free": "20 calls/day anonymous per IP; 1,000 calls/day per free account",
+      "limits": "Anonymous 5 QPS; free account 10 QPS; Pro 20 QPS; 1-10 results/request",
+      "overview": "General and 20+ vertical search capabilities; optional snippets and content; separate URL extraction. This provider is distinct from the anysearch SDK.",
+      "category": "Standalone search API",
+      "status": "Available",
+      "checked_at": "2026-12-28",
+      "sources": [
+        "https://www.anysearch.com/pricing",
+        "https://www.anysearch.com/docs/usage-and-rate-limits",
+        "https://www.anysearch.com/docs/changelog"
+      ],
+      "primary_price": {
+        "amount_usd_per_1k": 3,
+        "billing_unit": "successful search requests",
+        "basis": "Promotional Pro one-time pack; normal listed price $5/1K; account and free quotas differ",
+        "source_url": "https://www.anysearch.com/pricing",
+        "checked_at": "2026-12-28"
+      },
+      "lowest_price": {
+        "amount_usd_per_1k": 3,
+        "billing_unit": "successful search requests",
+        "basis": "Promotional Pro one-time pack; normal listed price $5/1K; account and free quotas differ",
+        "source_url": "https://www.anysearch.com/pricing",
+        "checked_at": "2026-12-28"
+      },
+      "caveat": "Comparison only; no anysearch SDK adapter. Pricing is promotional and calls in a paid pack are used before the daily free quota."
     }
   }
 }

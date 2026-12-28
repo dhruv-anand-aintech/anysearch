@@ -1,0 +1,215 @@
+{
+  "name": "AnySearch.com",
+  "links": {
+    "slug": "anysearch_com",
+    "docs": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "website": "https://www.anysearch.com"
+  },
+  "env_keys": {
+    "value": "Not integrated",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": "Comparison only; anysearch does not read a key for this provider."
+  },
+  "python_extra": {
+    "value": "Not integrated",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": ""
+  },
+  "mode": {
+    "values": [],
+    "comment": "No comparable fast, balanced, or deep search mode documented.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28"
+  },
+  "p50_latency": {
+    "value": "No current comparable measurement verified",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": ""
+  },
+  "notes": "Comparison only; no anysearch SDK adapter is claimed.",
+  "comparison_only": true,
+  "requires_key": {
+    "support": "partial",
+    "comment": "Anonymous search permits 20 calls per day per IP; registered access uses a bearer API key.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "snippet": {
+    "support": "full",
+    "comment": "Search results may include a snippet when available.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "domains": {
+    "support": "unknown",
+    "comment": "General search documentation does not establish hostname include or exclude filters; vertical domain tags select topics.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "country": {
+    "support": "partial",
+    "comment": "The zone parameter selects cn or intl rather than an arbitrary country.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "language": {
+    "support": "full",
+    "comment": "The language parameter selects a preferred language.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "date": {
+    "support": "none",
+    "comment": "General search does not support publication-date filtering; published_at may appear in results.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "safe_search": {
+    "support": "unknown",
+    "comment": "Safe-search controls were not verified in the general search reference.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "answer": {
+    "support": "unknown",
+    "comment": "An answer-generation option was not verified in the general search reference.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "content": {
+    "support": "full",
+    "comment": "Search results may include cleaned page content when available; separate URL extraction is also available.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "summary": {
+    "support": "unknown",
+    "comment": "The documentation describes optional snippets but does not establish an independently generated per-result summary.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "highlights": {
+    "support": "unknown",
+    "comment": "Query-focused passage highlighting was not verified in the general search reference.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "news": {
+    "support": "unknown",
+    "comment": "A dedicated news search capability was not verified in the general search reference.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "checked_at": "2026-12-28",
+    "basis": "native API documentation"
+  },
+  "api_category": {
+    "value": "Standalone search API",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": ""
+  },
+  "api_status": {
+    "value": "Available",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": "Comparison only; no anysearch SDK adapter. Pricing is promotional and calls in a paid pack are used before the daily free quota.",
+    "links": {
+      "Official source 1": "https://www.anysearch.com/pricing",
+      "Official source 2": "https://www.anysearch.com/docs/usage-and-rate-limits",
+      "Official source 3": "https://www.anysearch.com/docs/changelog"
+    }
+  },
+  "native_api": {
+    "value": "General and 20+ vertical search capabilities; optional snippets and content; separate URL extraction. This provider is distinct from the anysearch SDK.",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": "Comparison only; no anysearch SDK adapter. Pricing is promotional and calls in a paid pack are used before the daily free quota.",
+    "links": {
+      "Official source 1": "https://www.anysearch.com/pricing",
+      "Official source 2": "https://www.anysearch.com/docs/usage-and-rate-limits",
+      "Official source 3": "https://www.anysearch.com/docs/changelog"
+    }
+  },
+  "rate_limits": {
+    "value": "Anonymous 5 QPS; free account 10 QPS; Pro 20 QPS; 1-10 results/request",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": "Comparison only; no anysearch SDK adapter. Pricing is promotional and calls in a paid pack are used before the daily free quota.",
+    "links": {
+      "Official source 1": "https://www.anysearch.com/pricing",
+      "Official source 2": "https://www.anysearch.com/docs/usage-and-rate-limits",
+      "Official source 3": "https://www.anysearch.com/docs/changelog"
+    }
+  },
+  "checked_at": {
+    "value": "2026-12-28",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": "Official public documentation reviewed; no paid API or benchmark run. Comparison only; no anysearch SDK adapter. Pricing is promotional and calls in a paid pack are used before the daily free quota.",
+    "links": {
+      "Official source 1": "https://www.anysearch.com/pricing",
+      "Official source 2": "https://www.anysearch.com/docs/usage-and-rate-limits",
+      "Official source 3": "https://www.anysearch.com/docs/changelog"
+    }
+  },
+  "capability_basis": {
+    "value": "Native API \u2014 reviewed",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": "SDK availability is separate from native provider capability. Each native feature cell carries its own checked date and evidence."
+  },
+  "sdk_support": {
+    "value": "Comparison only \u2014 no adapter",
+    "source_url": "https://github.com/dhruv-anand-aintech/anysearch",
+    "comment": "SDK adapter availability only. See Capability basis for the feature rows; native features do not imply an SDK adapter."
+  },
+  "pricing_per_1k": {
+    "value": "Pro promotional $3 / 1K calls (regular $5); one-time pack",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": "Units and commitments differ; do not rank these as equivalent flat per-query prices. Comparison only; no anysearch SDK adapter. Pricing is promotional and calls in a paid pack are used before the daily free quota.",
+    "primary_price": {
+      "amount_usd_per_1k": 3,
+      "billing_unit": "successful search requests",
+      "basis": "Promotional Pro one-time pack; normal listed price $5/1K; account and free quotas differ",
+      "source_url": "https://www.anysearch.com/pricing",
+      "checked_at": "2026-12-28"
+    },
+    "lowest_price": {
+      "amount_usd_per_1k": 3,
+      "billing_unit": "successful search requests",
+      "basis": "Promotional Pro one-time pack; normal listed price $5/1K; account and free quotas differ",
+      "source_url": "https://www.anysearch.com/pricing",
+      "checked_at": "2026-12-28"
+    },
+    "links": {
+      "Official source 1": "https://www.anysearch.com/pricing",
+      "Official source 2": "https://www.anysearch.com/docs/usage-and-rate-limits",
+      "Official source 3": "https://www.anysearch.com/docs/changelog"
+    }
+  },
+  "free_tier_limits": {
+    "value": "20 calls/day anonymous per IP; 1,000 calls/day per free account",
+    "source_url": "https://www.anysearch.com/docs/api-endpoints/v1-search",
+    "comment": "Trial, monthly credits and model-tool promotions are distinct. Comparison only; no anysearch SDK adapter. Pricing is promotional and calls in a paid pack are used before the daily free quota.",
+    "links": {
+      "Official source 1": "https://www.anysearch.com/pricing",
+      "Official source 2": "https://www.anysearch.com/docs/usage-and-rate-limits",
+      "Official source 3": "https://www.anysearch.com/docs/changelog"
+    }
+  },
+  "evidence": {
+    "checked_at": "2026-12-28",
+    "source_urls": [
+      "https://www.anysearch.com/docs/api-endpoints/v1-search",
+      "https://www.anysearch.com/pricing",
+      "https://www.anysearch.com/docs/usage-and-rate-limits",
+      "https://www.anysearch.com/docs/changelog"
+    ],
+    "effective_date": null,
+    "method": "official documentation; no new benchmarks"
+  }
+}

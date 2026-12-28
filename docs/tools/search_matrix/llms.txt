@@ -1,6 +1,6 @@
 # anysearch Search API Provider Matrix
 
-Offerings: 35. Native API facts and existing anysearch SDK mappings; comparison-only entries have no adapter.
+Offerings: 36. Native API facts and existing anysearch SDK mappings; comparison-only entries have no adapter.
 
 ## Anthropic Web Search
 - Docs: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
@@ -26,6 +26,31 @@ Offerings: 35. Native API facts and existing anysearch SDK mappings; comparison-
 - Evidence checked: 2026-10-21
 - Limits / billing caveats: Model/tool limits vary; tool use requires compatible model
 - Capability basis: Existing SDK mappings
+
+## AnySearch.com
+- Docs: https://www.anysearch.com/docs/api-endpoints/v1-search
+- Env: Not integrated
+- Domain filters: unknown
+- Country: partial
+- Language: full
+- Date range: none
+- Safe search: unknown
+- Mode: none
+- Pricing / 1K: Pro promotional $3 / 1K calls (regular $5); one-time pack
+- Free tier limits: 20 calls/day anonymous per IP; 1,000 calls/day per free account
+- Latency by tier: No current comparable measurement verified
+- AI Answer: unknown
+- Full text: full
+- Summary: unknown
+- Highlights: unknown
+- News: unknown
+- Product category: Standalone search API
+- Availability: Available
+- Native API overview: General and 20+ vertical search capabilities; optional snippets and content; separate URL extraction. This provider is distinct from the anysearch SDK.
+- anysearch SDK: Comparison only — no adapter
+- Evidence checked: 2026-12-28
+- Limits / billing caveats: Anonymous 5 QPS; free account 10 QPS; Pro 20 QPS; 1-10 results/request
+- Capability basis: Native API — reviewed
 
 ## Baidu · SerpApi
 - Docs: https://serpapi.com/baidu-search-api
