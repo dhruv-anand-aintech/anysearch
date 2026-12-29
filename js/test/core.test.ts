@@ -295,3 +295,21 @@ test("unknown options pass through to extra", () => {
   const req = client.buildRequest(getProviderSpec("exa"), "q", { extra: { foo: 1 } });
   assert.deepEqual(req.extra, { foo: 1 });
 });
+
+test("parallel sends max_results in advanced_settings", async () => {
+  let sentBody: any;
+  mockFetch({
+    "api.parallel.ai/v1/search": (_url, init) => {
+      sentBody = JSON.parse(String(init.body));
+      return { status: 200, body: { search_id: "s1", results: [] } };
+    },
+  });
+  const client = new AnySearch({ provider: "parallel", apiKey: "test-key", env: {} });
+  await client.search("q", { maxResults: 3, country: "US", includeDomains: ["example.com"] });
+  assert.equal("max_results" in sentBody, false);
+  assert.deepEqual(sentBody.advanced_settings, {
+    max_results: 3,
+    location: "us",
+    source_policy: { include_domains: ["example.com"] },
+  });
+});

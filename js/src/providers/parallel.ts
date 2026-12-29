@@ -19,7 +19,6 @@ export const parallel: ProviderSpec = {
     const body: Record<string, unknown> = {
       search_queries: [req.query],
       objective,
-      max_results: req.maxResults,
     };
     if (req.mode) body.mode = MODE[req.mode] ?? "advanced";
 
@@ -27,10 +26,10 @@ export const parallel: ProviderSpec = {
     if (req.includeDomains.length) sourcePolicy.include_domains = req.includeDomains;
     if (req.excludeDomains.length) sourcePolicy.exclude_domains = req.excludeDomains;
     if (req.startPublishedDate) sourcePolicy.after_date = req.startPublishedDate;
-    const advanced: Record<string, unknown> = {};
+    const advanced: Record<string, unknown> = { max_results: req.maxResults };
     if (Object.keys(sourcePolicy).length) advanced.source_policy = sourcePolicy;
     if (req.country) advanced.location = req.country.toLowerCase();
-    if (Object.keys(advanced).length) body.advanced_settings = advanced;
+    body.advanced_settings = advanced;
 
     Object.assign(body, extra);
     return {

@@ -32,12 +32,11 @@ class ParallelProvider(BaseProvider):
         body = {
             "search_queries": [req.query],
             "objective": req.extra.pop("objective", req.query),
-            "max_results": req.max_results,
         }
         if req.mode:
             body["mode"] = _MODE.get(req.mode, "advanced")
 
-        advanced = {}
+        advanced = {"max_results": req.max_results}
         source_policy = {}
         if req.include_domains:
             source_policy["include_domains"] = req.include_domains
@@ -49,8 +48,7 @@ class ParallelProvider(BaseProvider):
             advanced["source_policy"] = source_policy
         if req.country:
             advanced["location"] = req.country.lower()
-        if advanced:
-            body["advanced_settings"] = advanced
+        body["advanced_settings"] = advanced
 
         body.update(req.extra)
         return PreparedRequest(
