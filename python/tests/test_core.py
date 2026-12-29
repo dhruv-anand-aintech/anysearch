@@ -385,3 +385,19 @@ def test_unknown_kwargs_passthrough_to_extra():
     client = AnySearch(provider="exa", api_key="k", env={})
     req = client._build_request("exa", "q", {"use_autoprompt": True, "extra": {"foo": 1}})
     assert req.extra == {"foo": 1, "use_autoprompt": True}
+
+
+@respx.mock
+def test_parallel_sends_max_results_in_advanced_settings():
+    route = respx.post("https://api.parallel.ai/v1/search").mock(
+        return_value=httpx.Response(200, json={"search_id": "s1", "results": []})
+    )
+    client = AnySearch(provider="parallel", api_key="test-key", env={})
+    client.search("q", max_results=3, country="US", include_domains=["example.com"])
+    body = json.loads(route.calls.last.request.content)
+    assert "max_results" not in body
+    assert body["advanced_settings"] == {
+        "max_results": 3,
+        "location": "us",
+        "source_policy": {"include_domains": ["example.com"]},
+    }
